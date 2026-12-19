@@ -101,20 +101,11 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px;background:var(--teal);co
 .ca small{display:block;font:900 13px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .ca code{display:block;font:700 15px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin:8px 0 14px}
 .ca .row{display:flex;flex-wrap:wrap;gap:10px}.ca .row .btn{flex:1 1 140px}
-.tig{position:relative;justify-self:center;width:min(460px,100%);cursor:crosshair;outline:0}
+.tig{position:relative;justify-self:center;width:min(460px,100%);outline:0}
 .tig .stk{width:100%;filter:drop-shadow(14px 18px 0 rgba(0,0,0,.28));animation:float 4s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
 .tig:hover .stk,.tig:focus .stk{animation:shake .22s infinite}
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,2px) rotate(-1deg)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px) rotate(1deg)}}
-.tig .fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s}
-.tig:hover .fx,.tig:focus .fx{opacity:1}
-.tig .eye{position:absolute;top:18.6%;width:5.5%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 14px 8px #ff1a1a,0 0 50px 22px #ff1a1a}
-.tig .eye.l{left:37.5%}.tig .eye.r{left:50.4%}
-.tig .beam{position:absolute;top:20.2%;width:300%;height:7px;background:#ff1a1a;box-shadow:0 0 22px 7px #ff1a1a;transform-origin:0 50%}
-.tig .beam::after{content:"";position:absolute;inset:2px 0;background:#fff;opacity:.85}
-.tig .beam.b1{left:53%;transform:rotate(-10deg)}
-.tig .beam.b2{left:40.3%;transform:rotate(190deg)}
-.tig .label{position:absolute;right:-6px;bottom:8%;z-index:3;font:18px Bungee,sans-serif;background:var(--yellow);border:3px solid var(--ink);padding:6px 12px;transform:rotate(6deg)}
 .cash{position:absolute;z-index:1;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.25));pointer-events:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.tig{width:min(330px,80%)}.hero{min-height:0}}
 </style>
@@ -139,10 +130,8 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px;background:var(--teal);co
         </div>
       </div>
     </div>
-    <div class="tig" tabindex="0" aria-label="The tiger. Hover for laser eyes">
+    <div class="tig" tabindex="0" aria-label="The $USDT tiger">
       <img class="stk" src="img/sticker.webp" alt="The $USDT tiger in a gold chain">
-      <div class="fx" aria-hidden="true"><span class="beam b1"></span><span class="beam b2"></span><span class="eye l"></span><span class="eye r"></span></div>
-      <span class="label">hover me</span>
     </div>
   </div>
 </header>
