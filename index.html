@@ -108,22 +108,21 @@ nav .btn{min-height:42px;padding:0 18px;font-size:14px;background:var(--teal);co
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-3px,2px) rotate(-1deg)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px) rotate(1deg)}}
 .tig .fx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s}
 .tig:hover .fx,.tig:focus .fx{opacity:1}
-.tig .eye{position:absolute;top:22.5%;width:5.5%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 14px 8px #ff1a1a,0 0 50px 22px #ff1a1a}
-.tig .eye.l{left:34.8%}.tig .eye.r{left:45%}
-.tig .beam{position:absolute;top:24.5%;width:300%;height:7px;background:#ff1a1a;box-shadow:0 0 22px 7px #ff1a1a;transform-origin:0 50%}
+.tig .eye{position:absolute;top:18.6%;width:5.5%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 14px 8px #ff1a1a,0 0 50px 22px #ff1a1a}
+.tig .eye.l{left:37.5%}.tig .eye.r{left:50.4%}
+.tig .beam{position:absolute;top:20.2%;width:300%;height:7px;background:#ff1a1a;box-shadow:0 0 22px 7px #ff1a1a;transform-origin:0 50%}
 .tig .beam::after{content:"";position:absolute;inset:2px 0;background:#fff;opacity:.85}
-.tig .beam.b1{left:48%;transform:rotate(-10deg)}
-.tig .beam.b2{left:37.5%;transform:rotate(190deg)}
+.tig .beam.b1{left:53%;transform:rotate(-10deg)}
+.tig .beam.b2{left:40.3%;transform:rotate(190deg)}
 .tig .label{position:absolute;right:-6px;bottom:8%;z-index:3;font:18px Bungee,sans-serif;background:var(--yellow);border:3px solid var(--ink);padding:6px 12px;transform:rotate(6deg)}
-.dollar{position:absolute;z-index:1;width:120px;height:54px;background:#cfe0c3;border:2px solid #3b5d34;box-shadow:3px 3px 0 rgba(0,0,0,.25)}
-.dollar::before{content:"100";position:absolute;inset:4px;border:1px solid #3b5d34;display:grid;place-items:center;font:22px Anton,sans-serif;color:#3b5d34}
+.cash{position:absolute;z-index:1;filter:drop-shadow(4px 6px 0 rgba(0,0,0,.25));pointer-events:none}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.tig{width:min(330px,80%)}.hero{min-height:0}}
 </style>
 <header class="hero" id="top">
   <div class="bgpic" aria-hidden="true"></div>
-  <span class="dollar" style="left:52%;top:12%;transform:rotate(-24deg)"></span>
-  <span class="dollar" style="left:47%;bottom:16%;transform:rotate(18deg)"></span>
-  <span class="dollar" style="right:4%;top:62%;transform:rotate(-8deg)"></span>
+  <img class="cash" src="img/cash/c0.webp" alt="" style="left:44%;top:6%;width:150px;transform:rotate(-12deg)">
+  <img class="cash" src="img/cash/c2.webp" alt="" style="left:50%;bottom:12%;width:150px;transform:rotate(14deg)">
+  <img class="cash" src="img/cash/c1.webp" alt="" style="right:3%;top:58%;width:90px;transform:rotate(-20deg)">
   <div class="wrap">
     <div>
       <span class="kick">Ultimate Supreme Degen Tiger</span>
@@ -330,15 +329,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape')box.classList.remove('on')});
 const cv=document.getElementById('rain'),cx=cv.getContext('2d');
 let W,H,bills=[],pops=[];
 const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
-const N=Math.min(16,Math.round(innerWidth/80));
-for(let i=0;i<N;i++)bills.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.5+Math.random()*1.1,r:Math.random()*6,s:.015+Math.random()*.025,w:56+Math.random()*24});
-function bill(b){const w=b.w,h=w*.45;cx.save();cx.translate(b.x,b.y);cx.rotate(Math.sin(b.r)*.7);cx.scale(1,Math.cos(b.r*1.3)*.5+.6);cx.globalAlpha=.85;
-  cx.fillStyle='#cfe0c3';cx.fillRect(-w/2,-h/2,w,h);cx.strokeStyle='#3b5d34';cx.lineWidth=1.5;cx.strokeRect(-w/2,-h/2,w,h);cx.strokeRect(-w/2+4,-h/2+4,w-8,h-8);
-  cx.beginPath();cx.ellipse(0,0,h*.32,h*.38,0,0,6.28);cx.stroke();
-  cx.fillStyle='#3b5d34';cx.font=(h*.34)+'px Anton, sans-serif';cx.textBaseline='middle';cx.fillText('100',-w/2+6,-h/2+h*.25);cx.fillText('100',w/2-6-cx.measureText('100').width,h/2-h*.25);cx.restore()}
+const imgs=[0,1,2,3,4,5].map(i=>{const im=new Image();im.src='img/cash/c'+i+'.webp';return im});
+const N=Math.min(18,Math.round(innerWidth/75));
+for(let i=0;i<N;i++)bills.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,v:.6+Math.random()*1.2,r:Math.random()*6,s:.012+Math.random()*.02,f:Math.random()*6,fs:.02+Math.random()*.04,k:.45+Math.random()*.45,im:imgs[i%imgs.length]});
+function bill(b){const im=b.im;if(!im.complete||!im.naturalWidth)return;const w=im.naturalWidth*b.k,h=im.naturalHeight*b.k;cx.save();cx.translate(b.x,b.y);cx.rotate(Math.sin(b.r)*.9);cx.scale(Math.cos(b.f),1);cx.drawImage(im,-w/2,-h/2,w,h);cx.restore()}
 function burst(x,y,n){const c=['#0b0b0b','#14e0b0','#ffd23f','#f0812a'];for(let i=0;i<n;i++){const a=Math.random()*6.28,s=3+Math.random()*7;pops.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:60,c:c[i%4],t:Math.random()<.35?'$USDT.':'$'})}}
 addEventListener('pointerdown',e=>{if(!e.target.closest('a,button,code,.tig'))burst(e.clientX,e.clientY,14)});
-function loop(){cx.clearRect(0,0,W,H);for(const b of bills){b.y+=b.v;b.r+=b.s;b.x+=Math.sin(b.r)*.6;if(b.y>H+40){b.y=-40;b.x=Math.random()*W}bill(b)}
+function loop(){cx.clearRect(0,0,W,H);for(const b of bills){b.y+=b.v;b.r+=b.s;b.f+=b.fs;b.x+=Math.sin(b.r)*.7;if(b.y>H+120){b.y=-120;b.x=Math.random()*W}bill(b)}
   for(const p of pops){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.l--;cx.globalAlpha=Math.max(p.l/60,0);cx.fillStyle=p.c;cx.font='30px Anton, sans-serif';cx.fillText(p.t,p.x,p.y)}
   cx.globalAlpha=1;pops=pops.filter(p=>p.l>0);requestAnimationFrame(loop)}
 if(!reduce)loop();
